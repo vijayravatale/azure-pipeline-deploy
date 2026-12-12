@@ -1,0 +1,21 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  - stage: Build
+    jobs:
+      - job: BuildJob
+        steps:
+          - script: python --version
+            displayName: 'Checking Python Version'
+
+  - stage: Run
+    dependsOn: Build
+    jobs:
+      - job: RunJob
+        steps:
+          - script: python helloworld.py
+            displayName: 'Running Hello World Script'          
