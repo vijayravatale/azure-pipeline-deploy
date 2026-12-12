@@ -2,20 +2,28 @@ trigger:
   - main
 
 pool:
-  vmImage: 'ubuntu-latest'
+  vmImage: "ubuntu-latest"
 
 stages:
   - stage: Build
     jobs:
       - job: BuildJob
         steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.x"
+            displayName: "Use Python 3.x"
           - script: python --version
-            displayName: 'Checking Python Version'
+            displayName: "Checking Python Version"
 
   - stage: Run
     dependsOn: Build
     jobs:
       - job: RunJob
         steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.x"
+            displayName: "Use Python 3.x"
           - script: python helloworld.py
-            displayName: 'Running Hello World Script'          
+            displayName: "Running Hello World Script"
